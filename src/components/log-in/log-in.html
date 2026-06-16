@@ -1,0 +1,54 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <h2>Welcome Back! Please Log In </h2>
+    
+    @if (errorMessage) {
+      <p class="error-msg">{{ errorMessage }}</p>
+    }
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm" class="login-form">
+      
+      <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input type="email" 
+               id="email"
+               [(ngModel)]="loginData.email" 
+               name="email" 
+               #emailInput="ngModel" 
+               required 
+               email
+               class="custom-input"
+               placeholder="Enter your registered email">
+        
+        @if (emailInput.touched && emailInput.invalid) {
+          <small class="error-msg">
+            @if (emailInput.errors?.['required']) { Email address is required! }
+            @if (emailInput.errors?.['email']) { Please enter a valid email format! }
+          </small>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" 
+               id="password"
+               [(ngModel)]="loginData.password" 
+               name="password" 
+               #passwordInput="ngModel" 
+               required 
+               class="custom-input"
+               placeholder="Enter your password">
+               
+        @if (passwordInput.touched && passwordInput.invalid) {
+          <small class="error-msg">Password is required!</small>
+        }
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid" class="submit-btn">Log In </button>
+    </form>
+
+    <p class="switch-text">
+      Don't have an account? <a routerLink="/signup">Sign Up Here</a>
+    </p>
+  </div>
+</div>

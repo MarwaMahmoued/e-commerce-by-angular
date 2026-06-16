@@ -1,0 +1,37 @@
+
+body {
+  width: 85%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding-top: 20px;
+  background-color: #f8f9fa;
+  color: #1f1f1f;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background-color: #f3f4f8;
+}
+
+.app-container {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.page-shell {
+  width: 88%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+body.dark,
+.app-shell.dark {
+  background-color: #12131a;
+  color: #e2e6f0;
+}
+
+body.dark a,
+.app-shell.dark a {
+  color: #aad4ff;
+}

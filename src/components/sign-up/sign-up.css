@@ -1,0 +1,162 @@
+.signup-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 20px;
+}
+
+.signup-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  width: 100%;
+  max-width: 480px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.sub-group {
+  background: #f1f3f5;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.sub-group h4 {
+  margin-top: 0;
+  color: #495057;
+  margin-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #495057;
+}
+
+.custom-input {
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+}
+
+.custom-input:focus {
+  border-color: #4dabf7;
+  outline: none;
+}
+
+
+.error-msg {
+  display: block;
+  background-color: #fff0f1;
+  color: #e03131;
+  border: 1px solid #fcd2d5;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+.gender-radio-group label {
+  color: #495057;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #228be6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  transition: background 0.2s;
+}
+
+.submit-btn:disabled {
+  background-color: #adb5bd;
+  cursor: not-allowed;
+}
+
+.switch-text {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.switch-text a {
+  color: #228be6;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.debug-box {
+  margin-top: 20px;
+  background: #e9ecef;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 12px;
+}
+
+
+:host-context(body.dark) .signup-wrapper {
+  background-color: #121212 !important;
+}
+
+:host-context(body.dark) .signup-container {
+  background-color: #1e1e1e !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+:host-context(body.dark) h2,
+:host-context(body.dark) label,
+:host-context(body.dark) .sub-group h4,
+:host-context(body.dark) .gender-radio-group label {
+  color: #ffffff !important;
+}
+
+:host-context(body.dark) .sub-group {
+  background-color: #2d2d2d !important;
+}
+
+:host-context(body.dark) .custom-input {
+  background-color: #2d2d2d !important;
+  border-color: #444444 !important;
+  color: #ffffff !important;
+}
+
+
+:host-context(body.dark) .error-msg {
+  background-color: #2c1618 !important;
+  color: #ff6b6b !important;
+  border-color: #5c2729 !important;
+}
+
+:host-context(body.dark) .debug-box {
+  background-color: #2d2d2d !important;
+  color: #00ffcc !important;
+}

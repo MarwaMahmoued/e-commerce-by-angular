@@ -1,0 +1,55 @@
+<div class="market-container">
+  <div class="market-header">
+    <h2 class="market-title">Products Market</h2>
+  </div>
+
+  <div class="total-price-box">
+    <h3 class="total-price-title">
+      Total Price: <span class="total-price-amount">${{ totalPrice() }}</span>
+    </h3>
+  </div>
+
+  <div class="filters-container">
+    <div class="filter-group">
+      <label for="categorySelect" class="filter-label">Category: </label>
+      <select 
+        id="categorySelect" 
+        class="filter-select" 
+        [ngModel]="selectedCategory()" 
+        (ngModelChange)="selectedCategory.set($event)">
+        <option value="all">All Categories</option>
+        <option value="beauty">Beauty</option>
+        <option value="fragrances">Fragrances</option>
+        <option value="electronics">Electronics</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="sortSelect" class="filter-label">Sort By: </label>
+      <select 
+        id="sortSelect" 
+        class="filter-select" 
+        [ngModel]="sortBy()" 
+        (ngModelChange)="sortBy.set($event)">
+        <option value="">None</option>
+        <option value="lowPrice">Lowest Price</option>
+        <option value="highStock">Highest Stock</option>
+      </select>
+    </div>
+  </div>
+
+ <div class="products-grid">
+  @for (product of filteredProducts(); track product.id) {
+    
+    @defer (on idle; prefetch on viewport) {
+      <app-product-card 
+        [product]="product" 
+        (onDelete)="onProductDeleted($event)">
+      </app-product-card>
+    } @placeholder {
+      <div class="product-placeholder">Loading...</div>
+    }
+
+  }
+</div>
+</div>

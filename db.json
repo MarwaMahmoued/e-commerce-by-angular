@@ -1,0 +1,205 @@
+{
+  "users": [
+    {
+      "fullName": "Admin User",
+      "email": "admin@skystore.com",
+      "password": "admin",
+      "role": "admin",
+      "id": "admin-1"
+    },
+    {
+      "fullName": "Standard User",
+      "email": "user@skystore.com",
+      "password": "user",
+      "role": "user",
+      "id": "user-1"
+    },
+    {
+      "fullName": "Marwa Mahmoud",
+      "email": "marwamahmoued@gmail.com",
+      "address": {
+        "city": "Assuit",
+        "street": "Assiut , Egypt"
+      },
+      "password": "123456",
+      "confirmedPassword": "123456",
+      "gender": "female",
+      "referral": "social",
+      "otherReferral": "",
+      "role": "user",
+      "id": "rX-arHm8qFE"
+    }
+  ],
+  "products": [
+    {
+      "id": "1",
+      "title": "Essence Mascara Lash Princess",
+      "description": "The Essence Mascara Lash Princess Volume Mascara features a unique sculpted fiber brush.",
+      "category": "beauty",
+      "price": 9.99,
+      "stock": 40,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+      "quantity": 1
+    },
+    {
+      "id": "3",
+      "title": "Powder Canister",
+      "description": "The Powder Canister is a finely milled setting powder designed to matte skin.",
+      "category": "beauty",
+      "price": 14.99,
+      "stock": 0,
+      "thumbnail": "https://cdn.dummyjson.com/product-images/furniture/wooden-bathroom-sink-with-mirror/thumbnail.webp"
+    },
+    {
+      "id": "4",
+      "title": "Elegant Gold Earring",
+      "price": 69.99,
+      "thumbnail": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&auto=format&fit=crop",
+      "stock": 3
+    },
+    {
+      "id": "5",
+      "title": "Gucci Bloom Luxury Perfume",
+      "price": 120,
+      "thumbnail": "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&auto=format&fit=crop",
+      "stock": 2
+    },
+    {
+      "title": "marwa",
+      "price": 2,
+      "category": "beauty",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+      "stock": 2,
+      "description": "qweeer",
+      "quantity": 0,
+      "id": "G-XRKAxoHws"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1",
+      "userId": "user-1",
+      "date": "2024-03-12",
+      "totalAmount": 129.98,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "1",
+          "title": "Essence Mascara",
+          "price": 9.99,
+          "quantity": 1
+        },
+        {
+          "productId": "5",
+          "title": "Gucci Bloom",
+          "price": 120,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "userId": "user-1",
+      "date": "2026-06-12",
+      "totalAmount": 9.99,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "1",
+          "title": "Essence Mascara Lash Princess",
+          "price": 9.99,
+          "quantity": 1
+        }
+      ],
+      "id": "LQaFj83_Vpc"
+    },
+    {
+      "userId": "user-1",
+      "date": "2026-06-12",
+      "totalAmount": 120,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "5",
+          "title": "Gucci Bloom Luxury Perfume",
+          "price": 120,
+          "quantity": 1
+        }
+      ],
+      "id": "fezs_2GBQDA"
+    },
+    {
+      "id": "JfVx-a6s3hA",
+      "userId": "user-1",
+      "date": "2026-06-12",
+      "totalAmount": 120,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "5",
+          "title": "Gucci Bloom Luxury Perfume",
+          "price": 120,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "UWQ0Vv6Ag8g",
+      "userId": "user-1",
+      "date": "2026-06-12",
+      "totalAmount": 189.99,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "5",
+          "title": "Gucci Bloom Luxury Perfume",
+          "price": 120,
+          "quantity": 1
+        },
+        {
+          "productId": "4",
+          "title": "Elegant Gold Earring",
+          "price": 69.99,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "G-e-4aIy9Iw",
+      "userId": "user-1",
+      "date": "2026-06-12",
+      "totalAmount": 120,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "5",
+          "title": "Gucci Bloom Luxury Perfume",
+          "price": 120,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "1g41xwQ2eTc",
+      "userId": "user-1",
+      "date": "2026-06-16",
+      "totalAmount": 120,
+      "status": "Delivered",
+      "items": [
+        {
+          "productId": "5",
+          "title": "Gucci Bloom Luxury Perfume",
+          "price": 120,
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "favorites": [
+    {
+      "userId": "user-1",
+      "productId": "1",
+      "id": "D7sOMQJiEPo"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

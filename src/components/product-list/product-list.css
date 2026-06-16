@@ -1,0 +1,122 @@
+
+.market-container {
+  padding: 20px 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.market-header {
+  margin-bottom: 20px;
+  border-bottom: 2px solid #eceff1;
+  padding-bottom: 10px;
+}
+
+.market-title {
+  color: #1a1a1a;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+
+.total-price-box {
+  background-color: #e8f5e9;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-bottom: 25px;
+}
+
+.total-price-title {
+  margin: 0;
+  font-size: 18px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.total-price-amount {
+  font-weight: 700;
+}
+
+
+.filters-container {
+  display: flex;
+  gap: 25px;
+  margin-bottom: 35px;
+  background: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #495057;
+}
+
+.filter-select {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  outline: none;
+  background-color: #fff;
+  font-size: 14px;
+  color: #212529;
+  cursor: pointer;
+}
+
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+
+::host-context(.dark) .market-title,
+::host-context(.dark) .filter-label {
+  color: #ffffff !important;
+}
+
+::host-context(.dark) .market-header {
+  border-color: #444 !important;
+}
+
+::host-context(.dark) .total-price-box {
+  background-color: #1b5e20 !important;
+  color: #c8e6c9 !important;
+}
+
+::host-context(.dark) .total-price-title {
+  color: #c8e6c9 !important;
+}
+
+::host-context(.dark) .filters-container {
+  background-color: #2b2b2b !important;
+  border-color: #444 !important;
+}
+
+::host-context(.dark) .filter-select {
+  background-color: #333 !important;
+  color: #fff !important;
+  border-color: #555 !important;
+}
+
+:host-context(body.dark) h2, 
+:host-context(body.dark) h1,
+:host-context(body.dark) label {
+  color: #ffffff !important; 
+}
+
+:host-context(body.dark) .filter-container, 
+:host-context(body.dark) .select-box {
+  background-color: #1e1e1e !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}

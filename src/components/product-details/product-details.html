@@ -1,0 +1,55 @@
+<div class="details-container">
+  
+  <a routerLink="/products" class="back-btn">Back to Products Market</a>
+
+  @if (product()) {
+    <div class="product-details-wrapper">
+      <div class="details-img-section">
+        <img [src]="product().thumbnail" [alt]="product().title" class="details-img" alt="Product Image">
+      </div>
+
+      <div class="details-info-section">
+        <span class="details-category">{{ product().category | uppercase }}</span>
+        <h1 class="details-title">{{ product().title }}</h1>
+        
+        <div class="details-price-row">
+          <span class="details-price">${{ product().price }}</span>
+          
+          <span class="details-status" [ngClass]="{
+            'status-out': product().stock === 0,
+            'status-low': product().stock > 0 && product().stock <= 2,
+            'status-available': product().stock > 2
+          }">
+            @if (product().stock === 0) { Out of Stock }
+            @else if (product().stock <= 2) { Low Stock (Only {{ product().stock }} left!) }
+            @else { Available in Stock ({{ product().stock }}) }
+          </span>
+        </div>
+
+        <div class="details-description-box">
+          <h3>Description:</h3>
+          <p>{{ product().description }}</p>
+        </div>
+
+        @if (isAdmin()) {
+          <div class="details-actions">
+            <a [routerLink]="['/products/edit', product().id]" class="btn-edit-direct"> Edit This Product</a>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="loading-box" style="text-align: center; padding: 40px; color: #666;">
+      <h3>Loading Product Details... </h3>
+    </div>
+  }
+
+</div>
+
+<ng-template #notFound>
+  <div class="error-box">
+    <h2> Product Not Found!</h2>
+    <p>The product you are looking for does not exist or has been deleted.</p>
+    <a routerLink="/products" class="back-btn">Go Back to Market</a>
+  </div>
+</ng-template>

@@ -1,0 +1,124 @@
+
+
+<div class="form-container">
+  <h2 class="form-title">{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+
+  <form (ngSubmit)="submitForm()" #productForm="ngForm">
+    
+    <div class="form-group">
+      <label for="titleInput" class="custom-label">Product Title</label>
+      <input
+        type="text"
+        class="custom-input"
+        id="titleInput"
+        placeholder="Enter product title"
+        [(ngModel)]="prd.title"
+        name="title"
+        required
+        pattern="[a-zA-Z\s]{3,}"
+        #titleInput="ngModel"
+      />
+      
+      <div [hidden]="titleInput.valid || titleInput.untouched" class="error-container">
+        <p class="custom-alert" [hidden]="!titleInput?.errors?.['required']">
+          Product Title is Required
+        </p>
+        <p class="custom-alert" [hidden]="!titleInput?.errors?.['pattern']">
+          Product Title should be letters only (at least 3 characters).
+        </p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="priceInput" class="custom-label">Product Price ($)</label>
+      <input
+        type="number"
+        class="custom-input"
+        id="priceInput"
+        placeholder="Enter product price"
+        [(ngModel)]="prd.price"
+        name="price"
+        required
+        #priceInput="ngModel"
+      />
+      <div [hidden]="priceInput.valid || priceInput.untouched" class="error-container">
+        <p class="custom-alert" [hidden]="!priceInput?.errors?.['required']">
+          Price is Required
+        </p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="stockInput" class="custom-label">Product Stock</label>
+      <input
+        type="number"
+        class="custom-input"
+        id="stockInput"
+        placeholder="Enter product stock"
+        [(ngModel)]="prd.stock"
+        name="stock"
+        required
+        #stockInput="ngModel"
+      />
+      <div [hidden]="stockInput.valid || stockInput.untouched" class="error-container">
+        <p class="custom-alert" [hidden]="!stockInput?.errors?.['required']">
+          Stock Quantity is Required
+        </p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="imgInput" class="custom-label">Product Image URL</label>
+      <input
+        type="text"
+        class="custom-input"
+        id="imgInput"
+        placeholder="Enter product image URL"
+        [(ngModel)]="prd.thumbnail"
+        name="thumbnail"
+        required
+        #imgInput="ngModel"
+      />
+      <div [hidden]="imgInput.valid || imgInput.untouched" class="error-container">
+        <p class="custom-alert" [hidden]="!imgInput?.errors?.['required']">
+          Image URL is Required
+        </p>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="descInput" class="custom-label">Description</label>
+      <textarea
+        class="custom-input custom-textarea"
+        id="descInput"
+        placeholder="Enter product description"
+        [(ngModel)]="prd.description"
+        name="description"
+      ></textarea>
+    </div>
+
+    <div class="radio-group-container">
+      <span class="radio-group-title">Category:</span>
+      
+      <div class="radio-option">
+        <input type="radio" name="category" id="catBeauty" value="beauty" [(ngModel)]="prd.category" required />
+        <label for="catBeauty">Beauty</label>
+      </div>
+      
+      <div class="radio-option">
+        <input type="radio" name="category" id="catFragrances" value="fragrances" [(ngModel)]="prd.category" required />
+        <label for="catFragrances">Fragrances</label>
+      </div>
+      
+      <div class="radio-option">
+        <input type="radio" name="category" id="catElectronics" value="electronics" [(ngModel)]="prd.category" required />
+        <label for="catElectronics">Electronics</label>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" [disabled]="productForm.invalid">
+      {{ isEditMode ? 'Save Changes ' : 'Add Product ' }}
+    </button>
+
+  </form>
+</div>

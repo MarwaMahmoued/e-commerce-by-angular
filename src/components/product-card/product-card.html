@@ -1,0 +1,48 @@
+<div class="card-container">
+  
+ <div [routerLink]="['/products', product.id]" style="cursor: pointer; position: relative;">
+    <img [src]="product.thumbnail" [alt]="product.title" appZoom class="product-img" alt="Product Image">
+    <button class="heart-btn" [class.active]="isFavorite()" (click)="toggleFavorite(); $event.stopPropagation()">
+      {{ isFavorite() ? '❤️' : '🤍' }}
+    </button>
+    <h3 class="product-title">{{ product.title }}</h3>
+  </div>
+
+  <p class="product-desc">
+    {{ isExpanded ? product.description : (product.description | summary) }} 
+    <span (click)="toggleDescription(); $event.stopPropagation()" class="toggle-btn">
+      {{ isExpanded ? 'Show Less' : 'Show More' }}
+    </span>
+  </p>
+
+  <div class="info-section">
+    <p class="price-text">Price: ${{ product.price }}</p>
+    <p class="status-text">
+      Status: 
+      @if (product.stock === 0) {
+        <span class="status-out">Out of Stock</span>
+      } @else if (product.stock === 2 || product.stock === 1) {
+        <span class="status-low">Low Stock (Only {{ product.stock }} left)</span>
+      } @else {
+        <span class="status-available">Available ({{ product.stock }})</span>
+      }
+    </p>
+  </div>
+
+  <div class="quantity-controls">
+    <button (click)="decreaseQuantity()" class="qty-btn">-</button>
+    <label for="quantity" class="qty-label">Quantity:</label>
+    <input type="number" [ngModel]="product.quantity || 0" class="qty-input" readonly id="quantity">
+    <button (click)="increaseQuantity()" class="qty-btn">+</button>
+  </div>
+
+  <app-button label="Add to Cart" (btnClick)="addToCart()"></app-button>
+
+  @if (isAdmin()) {
+    <div class="admin-actions">
+      <a [routerLink]="['/products/edit', product.id]" class="action-btn edit-btn">Edit Product</a>
+      <button (click)="deleteProduct()" class="action-btn delete-btn">Delete</button>
+    </div>
+  }
+
+</div>
